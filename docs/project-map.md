@@ -7,11 +7,14 @@
 - `tasks/todo.md` — task and checkpoint status.
 - `fixtures/open-meteo/` — pinned real OpenAPI input used by the deterministic demo.
 - `tests/` — workspace-level foundation and fixture checks.
+- `packages/core/src/interface.ts` — protocol-independent `AINativeInterface` v1 schemas, inferred types, and fail-closed validation.
+- `packages/core/src/errors.ts` — JSON-safe structured public error contracts.
+- `packages/core/src/index.ts` — public `@ainative/core` entry point.
+- `packages/core/test/` — v1 contract fixtures, boundary tests, and dependency guard.
 
 ## Planned applications and packages
 
 - `apps/web` — dashboard, product API routes, and hosted MCP transport.
-- `packages/core` — protocol-independent AI-native interface schemas.
 - `packages/openapi` — OpenAPI parsing and deterministic normalization.
 - `packages/analyzer` — analysis-provider contract and Open-Meteo template.
 - `packages/runtime` — validated and constrained upstream HTTP execution.
@@ -19,4 +22,4 @@
 - `packages/widget` — allowlisted React summary, table, and chart components.
 - `packages/db` — MongoDB collections, indexes, and repositories.
 
-Package entry points will be added here only after they exist.
+Remaining package entry points will be added here only after they exist.
