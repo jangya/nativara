@@ -4,7 +4,7 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 
 ## Phase 1: Fail-fast foundation
 
-- [ ] Task 1: Pin the official Open-Meteo fixture and create workspace quality scripts.
+- [x] Task 1: Pin the official Open-Meteo fixture and create workspace quality scripts.
 - [ ] Task 2: Implement and test the protocol-independent `AINativeInterface` v1 contract.
 - [ ] Task 3: Normalize OpenAPI 3.0/3.1 into a deterministic operation catalog.
 

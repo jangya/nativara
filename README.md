@@ -6,7 +6,7 @@ Nativara is a hackathon MVP that converts a REST/OpenAPI system into a small, sa
 
 ## Current status
 
-The repository is at Task 1: workspace bootstrap and a pinned Open-Meteo fixture. Application packages are added incrementally according to [`tasks/plan.md`](tasks/plan.md).
+Task 1 is complete: the workspace quality gates and pinned Open-Meteo fixture are verified. Task 2—the protocol-independent interface contract—is the next implementation checkpoint. Application packages are added incrementally according to [`tasks/plan.md`](tasks/plan.md).
 
 ## Requirements
 
@@ -26,3 +26,4 @@ pnpm verify
 - [`tasks/todo.md`](tasks/todo.md) — current execution status
 - [`tasks/context-workflow.md`](tasks/context-workflow.md) — thread and token-management workflow
 - [`docs/project-map.md`](docs/project-map.md) — concise repository map
+- [`fixtures/open-meteo/README.md`](fixtures/open-meteo/README.md) — fixture provenance and integrity details
