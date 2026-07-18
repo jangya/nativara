@@ -1,0 +1,303 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`OpenAPI normalization > normalizes the pinned Open-Meteo fixture deterministically 1`] = `
+{
+  "catalogHash": "5dfaa758fb1ddccf3943550ee348291e2f9abdc322d0b27ed0dbd2d50e29640b",
+  "operations": [
+    {
+      "description": "7 day weather variables in hourly and daily resolution for given WGS84 latitude and longitude coordinates. Available worldwide.",
+      "httpEffect": {
+        "destructive": false,
+        "mutating": false,
+        "readOnlyCandidate": true,
+      },
+      "method": "GET",
+      "operationKey": "GET /v1/forecast",
+      "parameters": [
+        {
+          "location": "query",
+          "name": "current_weather",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+          },
+        },
+        {
+          "location": "query",
+          "name": "daily",
+          "required": false,
+          "schema": {
+            "items": {
+              "enum": [
+                "temperature_2m_max",
+                "temperature_2m_min",
+                "apparent_temperature_max",
+                "apparent_temperature_min",
+                "precipitation_sum",
+                "precipitation_hours",
+                "weather_code",
+                "sunrise",
+                "sunset",
+                "wind_speed_10m_max",
+                "wind_gusts_10m_max",
+                "wind_direction_10m_dominant",
+                "shortwave_radiation_sum",
+                "uv_index_max",
+                "uv_index_clear_sky_max",
+                "et0_fao_evapotranspiration",
+              ],
+              "type": "string",
+            },
+            "type": "array",
+          },
+        },
+        {
+          "explode": false,
+          "location": "query",
+          "name": "hourly",
+          "required": false,
+          "schema": {
+            "items": {
+              "enum": [
+                "temperature_2m",
+                "relative_humidity_2m",
+                "dew_point_2m",
+                "apparent_temperature",
+                "pressure_msl",
+                "cloud_cover",
+                "cloud_cover_low",
+                "cloud_cover_mid",
+                "cloud_cover_high",
+                "wind_speed_10m",
+                "wind_speed_80m",
+                "wind_speed_120m",
+                "wind_speed_180m",
+                "wind_direction_10m",
+                "wind_direction_80m",
+                "wind_direction_120m",
+                "wind_direction_180m",
+                "wind_gusts_10m",
+                "shortwave_radiation",
+                "direct_radiation",
+                "direct_normal_irradiance",
+                "diffuse_radiation",
+                "vapour_pressure_deficit",
+                "evapotranspiration",
+                "precipitation",
+                "weather_code",
+                "snow_height",
+                "freezing_level_height",
+                "soil_temperature_0cm",
+                "soil_temperature_6cm",
+                "soil_temperature_18cm",
+                "soil_temperature_54cm",
+                "soil_moisture_0_1cm",
+                "soil_moisture_1_3cm",
+                "soil_moisture_3_9cm",
+                "soil_moisture_9_27cm",
+                "soil_moisture_27_81cm",
+              ],
+              "type": "string",
+            },
+            "type": "array",
+          },
+        },
+        {
+          "description": "WGS84 coordinate",
+          "location": "query",
+          "name": "latitude",
+          "required": true,
+          "schema": {
+            "format": "float",
+            "type": "number",
+          },
+        },
+        {
+          "description": "WGS84 coordinate",
+          "location": "query",
+          "name": "longitude",
+          "required": true,
+          "schema": {
+            "format": "float",
+            "type": "number",
+          },
+        },
+        {
+          "description": "If \`past_days\` is set, yesterdays or the day before yesterdays data are also returned.",
+          "location": "query",
+          "name": "past_days",
+          "required": false,
+          "schema": {
+            "enum": [
+              1,
+              2,
+            ],
+            "type": "integer",
+          },
+        },
+        {
+          "location": "query",
+          "name": "temperature_unit",
+          "required": false,
+          "schema": {
+            "default": "celsius",
+            "enum": [
+              "celsius",
+              "fahrenheit",
+            ],
+            "type": "string",
+          },
+        },
+        {
+          "description": "If format \`unixtime\` is selected, all time values are returned in UNIX epoch time in seconds. Please not that all time is then in GMT+0! For daily values with unix timestamp, please apply \`utc_offset_seconds\` again to get the correct date.",
+          "location": "query",
+          "name": "timeformat",
+          "required": false,
+          "schema": {
+            "default": "iso8601",
+            "enum": [
+              "iso8601",
+              "unixtime",
+            ],
+            "type": "string",
+          },
+        },
+        {
+          "description": "If \`timezone\` is set, all timestamps are returned as local-time and data is returned starting at 0:00 local-time. Any time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) is supported.",
+          "location": "query",
+          "name": "timezone",
+          "required": false,
+          "schema": {
+            "type": "string",
+          },
+        },
+        {
+          "location": "query",
+          "name": "wind_speed_unit",
+          "required": false,
+          "schema": {
+            "default": "kmh",
+            "enum": [
+              "kmh",
+              "ms",
+              "mph",
+              "kn",
+            ],
+            "type": "string",
+          },
+        },
+      ],
+      "path": "/v1/forecast",
+      "responses": [
+        {
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "properties": {
+                  "current_weather": {
+                    "description": "Current weather conditions with the attributes: time, temperature, wind_speed, wind_direction and weather_code",
+                    "type": "CurrentWeather",
+                  },
+                  "daily": {
+                    "description": "For each selected daily weather variable, data will be returned as a floating point array. Additionally a \`time\` array will be returned with ISO8601 timestamps.",
+                    "type": "DailyResponse",
+                  },
+                  "daily_units": {
+                    "additionalProperties": {
+                      "type": "string",
+                    },
+                    "description": "For each selected daily weather variable, the unit will be listed here.",
+                    "type": "object",
+                  },
+                  "elevation": {
+                    "description": "The elevation in meters of the selected weather grid-cell. In mountain terrain it might differ from the location you would expect.",
+                    "example": 44.812,
+                    "type": "number",
+                  },
+                  "generationtime_ms": {
+                    "description": "Generation time of the weather forecast in milli seconds. This is mainly used for performance monitoring and improvements.",
+                    "example": 2.2119,
+                    "type": "number",
+                  },
+                  "hourly": {
+                    "description": "For each selected weather variable, data will be returned as a floating point array. Additionally a \`time\` array will be returned with ISO8601 timestamps.",
+                    "type": "HourlyResponse",
+                  },
+                  "hourly_units": {
+                    "additionalProperties": {
+                      "type": "string",
+                    },
+                    "description": "For each selected weather variable, the unit will be listed here.",
+                    "type": "object",
+                  },
+                  "latitude": {
+                    "description": "WGS84 of the center of the weather grid-cell which was used to generate this forecast. This coordinate might be up to 5 km away.",
+                    "example": 52.52,
+                    "type": "number",
+                  },
+                  "longitude": {
+                    "description": "WGS84 of the center of the weather grid-cell which was used to generate this forecast. This coordinate might be up to 5 km away.",
+                    "example": "13.419.52",
+                    "type": "number",
+                  },
+                  "utc_offset_seconds": {
+                    "description": "Applied timezone offset from the &timezone= parameter.",
+                    "example": 3600,
+                    "type": "integer",
+                  },
+                },
+                "type": "object",
+              },
+            },
+          ],
+          "description": "OK",
+          "statusCode": "200",
+        },
+        {
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "properties": {
+                  "error": {
+                    "description": "Always set true for errors",
+                    "type": "boolean",
+                  },
+                  "reason": {
+                    "description": "Description of the error",
+                    "example": "Latitude must be in range of -90 to 90°. Given: 300",
+                    "type": "string",
+                  },
+                },
+                "type": "object",
+              },
+            },
+          ],
+          "description": "Bad Request",
+          "statusCode": "400",
+        },
+      ],
+      "security": [],
+      "servers": [
+        {
+          "url": "https://api.open-meteo.com",
+        },
+      ],
+      "summary": "7 day weather forecast for coordinates",
+      "tags": [
+        "Weather Forecast APIs",
+      ],
+    },
+  ],
+  "schemaVersion": "1",
+  "securitySchemes": [],
+  "source": {
+    "description": "Open-Meteo offers free weather forecast APIs for open-source developers and non-commercial use. No API key is required.",
+    "openapiVersion": "3.0.0",
+    "title": "Open-Meteo APIs",
+    "version": "1.0",
+  },
+  "sourceHash": "d007f1b50941ea6ff12329a18a902a686b0c2b645e8d268974629b9e547463dd",
+}
+`;

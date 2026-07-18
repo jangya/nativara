@@ -6,7 +6,7 @@ Nativara is a hackathon MVP that converts a REST/OpenAPI system into a small, sa
 
 ## Current status
 
-Tasks 1 and 2 are complete: the workspace foundation, pinned Open-Meteo fixture, and protocol-independent `AINativeInterface` v1 contract are verified. Task 3—deterministic OpenAPI normalization—is next and has not started. Application packages are added incrementally according to [`tasks/plan.md`](tasks/plan.md).
+Tasks 1–3 are complete and all automated Checkpoint A gates pass. The protocol-independent v1 interface and deterministic Open-Meteo catalog now await human approval before Phase 2 begins; see [`docs/checkpoint-a.md`](docs/checkpoint-a.md). Task 4 has not started.
 
 ## Requirements
 

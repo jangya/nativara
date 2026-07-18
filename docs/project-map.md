@@ -11,11 +11,15 @@
 - `packages/core/src/errors.ts` — JSON-safe structured public error contracts.
 - `packages/core/src/index.ts` — public `@ainative/core` entry point.
 - `packages/core/test/` — v1 contract fixtures, boundary tests, and dependency guard.
+- `packages/openapi/src/parse.ts` — bounded JSON/YAML parsing for OpenAPI 3.0/3.1.
+- `packages/openapi/src/normalize.ts` — deterministic operation-catalog normalization and HTTP-effect hints.
+- `packages/openapi/src/catalog.ts` — validated operation-catalog schemas and inferred types.
+- `packages/openapi/test/` — normalization, reference, limit, source-fidelity, and pinned snapshot tests.
+- `docs/checkpoint-a.md` — Foundation review evidence and human approval targets.
 
 ## Planned applications and packages
 
 - `apps/web` — dashboard, product API routes, and hosted MCP transport.
-- `packages/openapi` — OpenAPI parsing and deterministic normalization.
 - `packages/analyzer` — analysis-provider contract and Open-Meteo template.
 - `packages/runtime` — validated and constrained upstream HTTP execution.
 - `packages/mcp-adapter` — core representation to MCP tools/results/resources.

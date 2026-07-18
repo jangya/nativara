@@ -7,13 +7,16 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 - [x] Task 1: Pin the official Open-Meteo fixture and create workspace quality scripts.
 - [x] Task 2: Implement and test the protocol-independent `AINativeInterface` v1 contract.
   - Evidence: `pnpm --filter @ainative/core test` (9 tests passed), `pnpm --filter @ainative/core typecheck`, and `pnpm verify` (11 workspace tests passed) on 2026-07-18.
-- [ ] Task 3: Normalize OpenAPI 3.0/3.1 into a deterministic operation catalog.
+- [x] Task 3: Normalize OpenAPI 3.0/3.1 into a deterministic operation catalog.
+  - Evidence: `pnpm --filter @ainative/openapi test` (12 tests passed), `pnpm --filter @ainative/openapi typecheck`, and the pinned catalog snapshot on 2026-07-18.
 
 ### Checkpoint A: Foundation
 
-- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` pass.
+- [x] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` pass.
+  - Evidence: `pnpm verify` passed with 23 workspace tests on 2026-07-18.
 - [ ] Human approves the v1 IR and normalized Open-Meteo catalog.
-- [ ] `packages/core` has no MCP/OpenAI/database/framework dependency.
+- [x] `packages/core` has no MCP/OpenAI/database/framework dependency.
+  - Evidence: `packages/core/test/dependencies.test.ts` passes in `pnpm verify`.
 - [ ] Approval received to start Phase 2.
 
 ## Phase 2: First complete vertical slice
