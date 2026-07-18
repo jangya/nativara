@@ -1,6 +1,6 @@
 # Checkpoint A Review
 
-Checkpoint A is technically verified and awaiting human approval. Task 4 has not started.
+Checkpoint A was approved through the explicit request to begin and complete Task 4 on 2026-07-18.
 
 ## Automated evidence
 
@@ -31,6 +31,6 @@ Checkpoint A is technically verified and awaiting human approval. Task 4 has not
 
 ## Human approval required
 
-- [ ] Approve the `AINativeInterface` v1 contract.
-- [ ] Approve the normalized Open-Meteo catalog.
-- [ ] Approve starting Phase 2 with Task 4.
+- [x] Approve the `AINativeInterface` v1 contract.
+- [x] Approve the normalized Open-Meteo catalog.
+- [x] Approve starting Phase 2 with Task 4.

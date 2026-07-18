@@ -15,12 +15,15 @@
 - `packages/openapi/src/normalize.ts` — deterministic operation-catalog normalization and HTTP-effect hints.
 - `packages/openapi/src/catalog.ts` — validated operation-catalog schemas and inferred types.
 - `packages/openapi/test/` — normalization, reference, limit, source-fidelity, and pinned snapshot tests.
+- `packages/analyzer/src/provider.ts` — strict untrusted proposal schema and pluggable `AnalysisProvider` contract.
+- `packages/analyzer/src/templates/open-meteo.ts` — versioned four-tool template recognized by the pinned catalog hash.
+- `packages/analyzer/src/validate-proposal.ts` — fail-closed catalog binding, safety, origin, and schema reconstruction.
+- `packages/analyzer/test/` — template recognition and hallucinated binding/auth/safety rejection tests.
 - `docs/checkpoint-a.md` — Foundation review evidence and human approval targets.
 
 ## Planned applications and packages
 
 - `apps/web` — dashboard, product API routes, and hosted MCP transport.
-- `packages/analyzer` — analysis-provider contract and Open-Meteo template.
 - `packages/runtime` — validated and constrained upstream HTTP execution.
 - `packages/mcp-adapter` — core representation to MCP tools/results/resources.
 - `packages/widget` — allowlisted React summary, table, and chart components.

@@ -14,14 +14,17 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 
 - [x] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` pass.
   - Evidence: `pnpm verify` passed with 23 workspace tests on 2026-07-18.
-- [ ] Human approves the v1 IR and normalized Open-Meteo catalog.
+- [x] Human approves the v1 IR and normalized Open-Meteo catalog.
+  - Evidence: explicit request to complete Task 4 received on 2026-07-18.
 - [x] `packages/core` has no MCP/OpenAI/database/framework dependency.
   - Evidence: `packages/core/test/dependencies.test.ts` passes in `pnpm verify`.
-- [ ] Approval received to start Phase 2.
+- [x] Approval received to start Phase 2.
+  - Evidence: explicit request to complete Task 4 received on 2026-07-18.
 
 ## Phase 2: First complete vertical slice
 
-- [ ] Task 4: Generate the four-tool Open-Meteo proposal from a versioned template and validate every binding.
+- [x] Task 4: Generate the four-tool Open-Meteo proposal from a versioned template and validate every binding.
+  - Evidence: `pnpm --filter @ainative/analyzer test` (7 tests passed), `pnpm --filter @ainative/analyzer typecheck`, `pnpm verify` (30 workspace tests passed), and `pnpm audit --prod` (no known vulnerabilities) on 2026-07-18.
 - [ ] Task 5: Persist drafts and expose review/publish API contracts.
 - [ ] Task 6: Execute a published read-only tool through the safe HTTP runtime.
 
