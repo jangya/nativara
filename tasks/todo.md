@@ -1,0 +1,57 @@
+# AI-Native Interface Platform MVP Checklist
+
+This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its checkpoint is approved.
+
+## Phase 1: Fail-fast foundation
+
+- [ ] Task 1: Pin the official Open-Meteo fixture and create workspace quality scripts.
+- [ ] Task 2: Implement and test the protocol-independent `AINativeInterface` v1 contract.
+- [ ] Task 3: Normalize OpenAPI 3.0/3.1 into a deterministic operation catalog.
+
+### Checkpoint A: Foundation
+
+- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` pass.
+- [ ] Human approves the v1 IR and normalized Open-Meteo catalog.
+- [ ] `packages/core` has no MCP/OpenAI/database/framework dependency.
+- [ ] Approval received to start Phase 2.
+
+## Phase 2: First complete vertical slice
+
+- [ ] Task 4: Generate the four-tool Open-Meteo proposal from a versioned template and validate every binding.
+- [ ] Task 5: Persist drafts and expose review/publish API contracts.
+- [ ] Task 6: Execute a published read-only tool through the safe HTTP runtime.
+
+### Checkpoint B: Non-visual vertical slice
+
+- [ ] Open-Meteo ingestion -> analysis -> review -> publish -> execution works.
+- [ ] Mutating, destructive, and sensitive-write proposals are disabled.
+- [ ] Full workspace quality commands pass.
+- [ ] Human approves runtime errors and logs.
+
+## Phase 3: Agent-native visual experience
+
+- [ ] Task 7: Adapt published interfaces to a hosted Streamable HTTP MCP endpoint.
+- [ ] Task 8: Render accessible chart/table/card MCP App widgets.
+- [ ] Task 9: Build the guided review-and-publish dashboard.
+
+### Checkpoint C: Demo experience
+
+- [ ] Clean browser dashboard flow works.
+- [ ] MCP Inspector discovers and calls the hosted endpoint.
+- [ ] ChatGPT calls a template-produced tool and renders the chart inline.
+- [ ] Backup screen recording captured.
+- [ ] Human approves visible demo experience.
+
+## Phase 4: Hardening and submission
+
+- [ ] Task 10: Deploy and verify the hosted end-to-end demo.
+- [ ] Task 11: Complete focused threat review and security regression tests.
+- [ ] Task 12: Finalize reproducible setup, architecture, verification, and demo docs.
+
+### Checkpoint D: Complete
+
+- [ ] `pnpm verify` passes from a clean checkout.
+- [ ] Hosted runtime behavior is verified against real Open-Meteo responses.
+- [ ] Three-minute demo recording matches the deployed revision.
+- [ ] README enables a new developer to run and test the project.
+- [ ] Devpost submission materials are ready before July 21, 2026 at 5:00 PM PT.
