@@ -87,4 +87,37 @@ describe("buildOperationRequest", () => {
       }),
     ).toThrowError(RuntimeError);
   });
+
+  it("substitutes and percent-encodes declared path parameters", () => {
+    const request = buildOperationRequest({
+      allowedOrigin: "https://api.open-meteo.com",
+      operation: {
+        ...operation,
+        operationKey: "GET /stations/{stationId}",
+        path: "/stations/{stationId}",
+        parameters: [
+          {
+            name: "stationId",
+            location: "path",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+      },
+      binding: {
+        operationKey: "GET /stations/{stationId}",
+        parameterMappings: [
+          {
+            parameterName: "stationId",
+            source: { kind: "input", path: ["stationId"] },
+          },
+        ],
+      },
+      input: { stationId: "north/one" },
+    });
+
+    expect(request.url).toBe(
+      "https://api.open-meteo.com/stations/north%2Fone",
+    );
+  });
 });

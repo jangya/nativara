@@ -265,4 +265,32 @@ describe("executeTool", () => {
     expect(serialized).not.toContain("current_weather");
     expect(serialized).not.toContain("authorization");
   });
+
+  it("rejects credential values that could inject HTTP headers", async () => {
+    const credentialed = structuredClone(deployment);
+    credentialed.definition.system.credentialBindingId = "weather-credential";
+
+    await expect(
+      executeTool({
+        ...options(async () => {
+          throw new Error("transport must not run");
+        }),
+        deployment: credentialed,
+        resolveCredential: async () => ({
+          kind: "apiKey",
+          headerName: "x-api-key",
+          value: "secret\r\ninjected: true",
+        }),
+      }),
+    ).rejects.toMatchObject({ code: "TOOL_UNAVAILABLE" });
+  });
+
+  it("classifies malformed persisted contracts as invalid bindings", async () => {
+    const malformed = structuredClone(deployment);
+    malformed.catalogHash = "not-a-hash";
+
+    await expect(
+      executeTool({ ...options(async () => response({})), deployment: malformed }),
+    ).rejects.toMatchObject({ code: "INVALID_BINDING" });
+  });
 });

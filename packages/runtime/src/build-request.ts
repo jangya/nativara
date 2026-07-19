@@ -96,7 +96,7 @@ function setPathParameter(url: URL, parameter: ParameterRecord, values: string[]
   if (parameter.style !== undefined && parameter.style !== "simple") {
     return runtimeFail("INVALID_BINDING", "The path parameter style is unsupported.");
   }
-  const token = `{${parameter.name}}`;
+  const token = encodeURIComponent(`{${parameter.name}}`);
   if (!url.pathname.includes(token)) {
     return runtimeFail("INVALID_BINDING", "A path parameter has no matching template.");
   }
@@ -146,7 +146,7 @@ export function buildOperationRequest(
       setQueryParameter(url, parameter, values);
     }
   }
-  if (/\{[^}]+\}/u.test(url.pathname)) {
+  if (/%7B[^/]+%7D/iu.test(url.pathname)) {
     return runtimeFail("INVALID_BINDING", "The operation path is not fully bound.");
   }
   return {

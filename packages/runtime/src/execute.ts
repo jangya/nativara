@@ -91,6 +91,27 @@ function operationFor(catalog: OperationCatalog, operationKey: string) {
     : runtimeFail("INVALID_BINDING", "The published operation binding is not resolvable.");
 }
 
+function boundedOption(
+  value: number | undefined,
+  fallback: number,
+  maximum: number,
+  label: string,
+): number {
+  const resolved = value ?? fallback;
+  if (!Number.isInteger(resolved) || resolved < 1 || resolved > maximum) {
+    return runtimeFail("INVALID_BINDING", `${label} is outside its safe range.`);
+  }
+  return resolved;
+}
+
+function emit(logger: RuntimeLogger | undefined, event: RuntimeLogEvent): void {
+  try {
+    logger?.log(event);
+  } catch {
+    // Telemetry failures must not change tool execution behavior.
+  }
+}
+
 function jsonResponseSchema(operation: OperationRecord, status: number) {
   const response = operation.responses.find(
     (candidate) => candidate.statusCode === String(status),
@@ -169,12 +190,33 @@ async function credentialHeaders(
     return runtimeFail("TOOL_UNAVAILABLE", "The configured credential is unavailable.");
   }
   if (credential.kind === "bearer") {
+    if (
+      credential.token.length === 0 ||
+      credential.token.length > 10_000 ||
+      /[\r\n\0]/u.test(credential.token)
+    ) {
+      return runtimeFail("TOOL_UNAVAILABLE", "The configured bearer credential is unsafe.");
+    }
     return { authorization: `Bearer ${credential.token}` };
   }
   const name = credential.headerName.toLowerCase();
   if (
     !/^[!#$%&'*+.^_`|~0-9a-z-]+$/u.test(name) ||
-    ["connection", "content-length", "host", "transfer-encoding"].includes(name)
+    [
+      "accept",
+      "connection",
+      "content-length",
+      "host",
+      "proxy-authenticate",
+      "proxy-authorization",
+      "te",
+      "trailer",
+      "transfer-encoding",
+      "upgrade",
+    ].includes(name) ||
+    credential.value.length === 0 ||
+    credential.value.length > 10_000 ||
+    /[\r\n\0]/u.test(credential.value)
   ) {
     return runtimeFail("TOOL_UNAVAILABLE", "The configured credential header is unsafe.");
   }
@@ -194,8 +236,8 @@ function parseJsonBody(response: HttpTransportResponse): JsonValue {
   }
 }
 
-function safeError(error: unknown, signal: AbortSignal): RuntimeError {
-  if (signal.aborted) {
+function safeError(error: unknown, signal: AbortSignal | undefined): RuntimeError {
+  if (signal?.aborted === true) {
     return new RuntimeError("UPSTREAM_TIMEOUT", "The upstream request timed out.");
   }
   return error instanceof RuntimeError
@@ -207,10 +249,15 @@ export async function executeTool(options: ExecuteToolOptions): Promise<ToolExec
   const now = options.now ?? Date.now;
   const startedAt = now();
   let operationKey: string | undefined;
-  let signal = AbortSignal.timeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+  let signal: AbortSignal | undefined;
   try {
-    const deployment = DeploymentRecordSchema.parse(options.deployment);
-    const catalog = OperationCatalogSchema.parse(options.catalog);
+    const deploymentResult = DeploymentRecordSchema.safeParse(options.deployment);
+    const catalogResult = OperationCatalogSchema.safeParse(options.catalog);
+    if (!deploymentResult.success || !catalogResult.success) {
+      runtimeFail("INVALID_BINDING", "The persisted runtime contract is invalid.");
+    }
+    const deployment = deploymentResult.data;
+    const catalog = catalogResult.data;
     if (deployment.catalogHash !== catalog.catalogHash) {
       runtimeFail("INVALID_BINDING", "The deployment and operation catalog do not match.");
     }
@@ -244,11 +291,23 @@ export async function executeTool(options: ExecuteToolOptions): Promise<ToolExec
       ...built.headers,
       ...(await credentialHeaders(deployment, options.resolveCredential)),
     };
+    const timeoutMs = boundedOption(
+      options.timeoutMs,
+      DEFAULT_TIMEOUT_MS,
+      30_000,
+      "The upstream timeout",
+    );
+    const maxResponseBytes = boundedOption(
+      options.maxResponseBytes,
+      DEFAULT_MAX_RESPONSE_BYTES,
+      10 * 1_024 * 1_024,
+      "The upstream response limit",
+    );
+    signal = AbortSignal.timeout(timeoutMs);
     const target = await resolvePublicTarget(
       new URL(built.url).hostname,
       options.resolveAddress ?? systemAddressResolver,
     );
-    const maxResponseBytes = options.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES;
     const response = await (options.transport ?? nodeHttpsTransport)({
       ...built,
       target,
@@ -282,7 +341,7 @@ export async function executeTool(options: ExecuteToolOptions): Promise<ToolExec
       "The projected response violates the published tool schema.",
     );
     const result = ToolExecutionResultSchema.parse({ toolId: tool.id, output });
-    options.logger?.log({
+    emit(options.logger, {
       event: "runtime_tool_completed",
       requestId: options.requestId,
       deploymentId: deployment.deploymentId,
@@ -295,7 +354,7 @@ export async function executeTool(options: ExecuteToolOptions): Promise<ToolExec
     return result;
   } catch (error) {
     const mapped = safeError(error, signal);
-    options.logger?.log({
+    emit(options.logger, {
       event: "runtime_tool_failed",
       requestId: options.requestId,
       deploymentId: options.deployment.deploymentId,
