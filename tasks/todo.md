@@ -25,7 +25,8 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 
 - [x] Task 4: Generate the four-tool Open-Meteo proposal from a versioned template and validate every binding.
   - Evidence: `pnpm --filter @ainative/analyzer test` (7 tests passed), `pnpm --filter @ainative/analyzer typecheck`, `pnpm verify` (30 workspace tests passed), and `pnpm audit --prod` (no known vulnerabilities) on 2026-07-18.
-- [ ] Task 5: Persist drafts and expose review/publish API contracts.
+- [x] Task 5: Persist drafts and expose review/publish API contracts.
+  - Evidence: `pnpm --filter @ainative/db test` (6 tests passed), `pnpm --filter web test -- review-api` (8 tests passed), `pnpm --filter web typecheck`, `pnpm --filter web build`, `pnpm verify` (44 workspace tests passed), and `pnpm audit --prod` (no known vulnerabilities) on 2026-07-19.
 - [ ] Task 6: Execute a published read-only tool through the safe HTTP runtime.
 
 ### Checkpoint B: Non-visual vertical slice
