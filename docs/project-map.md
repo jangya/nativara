@@ -13,6 +13,7 @@
 - `packages/core/test/` — v1 contract fixtures, boundary tests, and dependency guard.
 - `packages/openapi/src/parse.ts` — bounded JSON/YAML parsing for OpenAPI 3.0/3.1.
 - `packages/openapi/src/normalize.ts` — deterministic operation-catalog normalization and HTTP-effect hints.
+- `packages/openapi/src/canonicalize-schemas.ts` — bounded canonicalization for declared legacy component types in the pinned Open-Meteo document.
 - `packages/openapi/src/catalog.ts` — validated operation-catalog schemas and inferred types.
 - `packages/openapi/test/` — normalization, reference, limit, source-fidelity, and pinned snapshot tests.
 - `packages/analyzer/src/provider.ts` — strict untrusted proposal schema and pluggable `AnalysisProvider` contract.
@@ -28,12 +29,17 @@
 - `apps/web/src/server/container.ts` — lazy MongoDB-backed route dependencies with sanitized initialization failures.
 - `apps/web/src/app/api/` — Next.js route-handler entry points for sources and interface review/publishing.
 - `apps/web/src/server/review-api.test.ts` — public API workflow, boundary, idempotence, and error-envelope tests.
+- `packages/runtime/src/build-request.ts` — constrained OpenAPI parameter mapping and request construction for published read-only GET operations.
+- `packages/runtime/src/network-policy.ts` — HTTPS DNS resolution policy with private/reserved address rejection and connection pinning.
+- `packages/runtime/src/http-transport.ts` — redirect-free, timeout-aware, response-bounded Node HTTPS transport.
+- `packages/runtime/src/execute.ts` — catalog-bound tool orchestration, credential injection, schema validation, projection, and structured telemetry.
+- `packages/runtime/test/` — request, SSRF, limit, credential, schema, telemetry, and full Checkpoint B vertical-flow tests.
 - `docs/checkpoint-a.md` — Foundation review evidence and human approval targets.
+- `docs/checkpoint-b.md` — non-visual vertical-slice evidence and runtime error/log approval targets.
 
 ## Planned applications and packages
 
 - `apps/web` dashboard and hosted MCP transport — review API routes now exist; visual dashboard and MCP routes remain planned.
-- `packages/runtime` — validated and constrained upstream HTTP execution.
 - `packages/mcp-adapter` — core representation to MCP tools/results/resources.
 - `packages/widget` — allowlisted React summary, table, and chart components.
 

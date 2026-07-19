@@ -27,14 +27,19 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
   - Evidence: `pnpm --filter @ainative/analyzer test` (7 tests passed), `pnpm --filter @ainative/analyzer typecheck`, `pnpm verify` (30 workspace tests passed), and `pnpm audit --prod` (no known vulnerabilities) on 2026-07-18.
 - [x] Task 5: Persist drafts and expose review/publish API contracts.
   - Evidence: `pnpm --filter @ainative/db test` (6 tests passed), `pnpm --filter web test -- review-api` (8 tests passed), `pnpm --filter web typecheck`, `pnpm --filter web build`, `pnpm verify` (44 workspace tests passed), and `pnpm audit --prod` (no known vulnerabilities) on 2026-07-19.
-- [ ] Task 6: Execute a published read-only tool through the safe HTTP runtime.
+- [x] Task 6: Execute a published read-only tool through the safe HTTP runtime.
+  - Evidence: `pnpm --filter @ainative/runtime test` (25 tests passed), `pnpm --filter @ainative/runtime typecheck`, the fixture-driven Checkpoint B integration test, `pnpm --filter web build`, and `pnpm audit --prod` (no known vulnerabilities) on 2026-07-19.
 
 ### Checkpoint B: Non-visual vertical slice
 
-- [ ] Open-Meteo ingestion -> analysis -> review -> publish -> execution works.
-- [ ] Mutating, destructive, and sensitive-write proposals are disabled.
-- [ ] Full workspace quality commands pass.
+- [x] Open-Meteo ingestion -> analysis -> review -> publish -> execution works.
+  - Evidence: `packages/runtime/test/checkpoint-b.test.ts` passes with the pinned real Open-Meteo document and mocked upstream response on 2026-07-19.
+- [x] Mutating, destructive, and sensitive-write proposals are disabled.
+  - Evidence: analyzer safety tests and the published-interface assertion in the Checkpoint B integration test pass on 2026-07-19.
+- [x] Full workspace quality commands pass.
+  - Evidence: `pnpm verify` passed with 70 workspace tests on 2026-07-19.
 - [ ] Human approves runtime errors and logs.
+  - Review target: `docs/checkpoint-b.md`; approval remains required before Task 7.
 
 ## Phase 3: Agent-native visual experience
 
