@@ -167,6 +167,9 @@ importers:
         specifier: 8.20.0
         version: 8.20.0
     devDependencies:
+      '@ainative/analyzer':
+        specifier: workspace:*
+        version: link:../analyzer
       typescript:
         specifier: ^6.0.3
         version: 6.0.3

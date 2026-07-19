@@ -2,7 +2,7 @@
 
 exports[`OpenAPI normalization > normalizes the pinned Open-Meteo fixture deterministically 1`] = `
 {
-  "catalogHash": "5dfaa758fb1ddccf3943550ee348291e2f9abdc322d0b27ed0dbd2d50e29640b",
+  "catalogHash": "4e23a2e2a522d4aa9a478ceb52508a4a573738d281461fcb35b323187426021b",
   "operations": [
     {
       "description": "7 day weather variables in hourly and daily resolution for given WGS84 latitude and longitude coordinates. Available worldwide.",
@@ -197,11 +197,142 @@ exports[`OpenAPI normalization > normalizes the pinned Open-Meteo fixture determ
                 "properties": {
                   "current_weather": {
                     "description": "Current weather conditions with the attributes: time, temperature, wind_speed, wind_direction and weather_code",
-                    "type": "CurrentWeather",
+                    "properties": {
+                      "temperature": {
+                        "type": "number",
+                      },
+                      "time": {
+                        "type": "string",
+                      },
+                      "weather_code": {
+                        "type": "integer",
+                      },
+                      "wind_direction": {
+                        "type": "number",
+                      },
+                      "wind_speed": {
+                        "type": "number",
+                      },
+                    },
+                    "required": [
+                      "time",
+                      "temperature",
+                      "wind_speed",
+                      "wind_direction",
+                      "weather_code",
+                    ],
+                    "type": "object",
                   },
                   "daily": {
                     "description": "For each selected daily weather variable, data will be returned as a floating point array. Additionally a \`time\` array will be returned with ISO8601 timestamps.",
-                    "type": "DailyResponse",
+                    "properties": {
+                      "apparent_temperature_max": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "apparent_temperature_min": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "et0_fao_evapotranspiration": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "precipitation_hours": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "precipitation_sum": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "shortwave_radiation_sum": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "sunrise": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "sunset": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "temperature_2m_max": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "temperature_2m_min": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "time": {
+                        "items": {
+                          "type": "string",
+                        },
+                        "type": "array",
+                      },
+                      "uv_index_clear_sky_max": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "uv_index_max": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "weather_code": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_direction_10m_dominant": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_gusts_10m_max": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_speed_10m_max": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                    },
+                    "required": [
+                      "time",
+                    ],
+                    "type": "object",
                   },
                   "daily_units": {
                     "additionalProperties": {
@@ -222,7 +353,240 @@ exports[`OpenAPI normalization > normalizes the pinned Open-Meteo fixture determ
                   },
                   "hourly": {
                     "description": "For each selected weather variable, data will be returned as a floating point array. Additionally a \`time\` array will be returned with ISO8601 timestamps.",
-                    "type": "HourlyResponse",
+                    "properties": {
+                      "apparent_temperature": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "cloud_cover": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "cloud_cover_high": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "cloud_cover_low": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "cloud_cover_mid": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "dew_point_2m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "diffuse_radiation": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "direct_normal_irradiance": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "direct_radiation": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "evapotranspiration": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "freezing_level_height": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "precipitation": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "pressure_msl": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "relative_humidity_2m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "shortwave_radiation": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "snow_height": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_moisture_0_1cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_moisture_1_3cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_moisture_27_81cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_moisture_3_9cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_moisture_9_27cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_temperature_0cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_temperature_18cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_temperature_54cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "soil_temperature_6cm": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "temperature_2m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "time": {
+                        "items": {
+                          "type": "string",
+                        },
+                        "type": "array",
+                      },
+                      "vapour_pressure_deficit": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "weather_code": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_direction_10m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_direction_120m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_direction_180m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_direction_80m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_gusts_10m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_speed_10m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_speed_120m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_speed_180m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                      "wind_speed_80m": {
+                        "items": {
+                          "type": "number",
+                        },
+                        "type": "array",
+                      },
+                    },
+                    "required": [
+                      "time",
+                    ],
+                    "type": "object",
                   },
                   "hourly_units": {
                     "additionalProperties": {

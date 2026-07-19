@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 
 import type { JsonSchema, JsonValue } from "@ainative/core";
 
+import { canonicalizeLegacySchemas } from "./canonicalize-schemas.js";
 import {
   OperationCatalogSchema,
   type OperationCatalog,
@@ -446,7 +447,9 @@ function hash(value: string): string {
 }
 
 export function normalizeOpenApi(source: string): OperationCatalog {
-  const document = resolveLocalReferences(parseOpenApi(source));
+  const document = resolveLocalReferences(
+    canonicalizeLegacySchemas(parseOpenApi(source)),
+  );
   const info = asObject(document.info, "OpenAPI info");
   const title = asOptionalString(info.title, "OpenAPI title");
   const version = asOptionalString(info.version, "OpenAPI info version");

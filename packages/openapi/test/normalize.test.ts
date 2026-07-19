@@ -149,6 +149,60 @@ describe("OpenAPI normalization", () => {
     });
   });
 
+  it("canonicalizes declared legacy component types and primitive aliases", () => {
+    const source = JSON.stringify({
+      openapi: "3.0.3",
+      info: { title: "Legacy schema API", version: "1" },
+      paths: {
+        "/weather": {
+          get: {
+            responses: {
+              "200": {
+                description: "OK",
+                content: {
+                  "application/json": {
+                    schema: {
+                      type: "object",
+                      properties: { current: { type: "CurrentWeather" } },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      components: {
+        schemas: {
+          CurrentWeather: {
+            type: "object",
+            properties: {
+              temperature: { type: "float" },
+              weather_code: { type: "int" },
+            },
+            required: ["temperature", "weather_code"],
+          },
+        },
+      },
+    });
+
+    expect(
+      normalizeOpenApi(source).operations[0]?.responses[0]?.content[0]?.schema,
+    ).toEqual({
+      type: "object",
+      properties: {
+        current: {
+          type: "object",
+          properties: {
+            temperature: { type: "number" },
+            weather_code: { type: "integer" },
+          },
+          required: ["temperature", "weather_code"],
+        },
+      },
+    });
+  });
+
   it("merges local reference siblings without discarding declared fields", () => {
     const source = JSON.stringify({
       openapi: "3.1.0",
