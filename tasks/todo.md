@@ -38,8 +38,8 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
   - Evidence: analyzer safety tests and the published-interface assertion in the Checkpoint B integration test pass on 2026-07-19.
 - [x] Full workspace quality commands pass.
   - Evidence: `pnpm verify` passed with 70 workspace tests on 2026-07-19.
-- [ ] Human approves runtime errors and logs.
-  - Review target: `docs/checkpoint-b.md`; approval remains required before Task 7.
+- [x] Human approves runtime errors and logs.
+  - Evidence: explicit Checkpoint B approval received after review of `docs/checkpoint-b.md` on 2026-07-19.
 
 ## Phase 3: Agent-native visual experience
 

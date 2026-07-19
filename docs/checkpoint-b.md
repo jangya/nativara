@@ -1,5 +1,7 @@
 # Checkpoint B: Non-visual vertical slice
 
+**Status:** Approved on 2026-07-19 after human review of the runtime logs and error behavior.
+
 ## Verified flow
 
 The pinned real Open-Meteo document is parsed and normalized, analyzed by the deterministic versioned template, edited through the safe review allowlist, published as an immutable deployment, and invoked through the core runtime with a mocked upstream response.
@@ -69,4 +71,4 @@ The field allowlist deliberately excludes URLs, headers, credential binding valu
 
 ## Approval checkpoint
 
-Before Task 7 exposes this runtime through MCP, a human must approve the structured log fields and stable error behavior above. Metrics/tracing and transport-level request telemetry belong with the hosted MCP endpoint in Task 7; no public execution endpoint exists yet.
+The structured log fields and stable error behavior above were approved on 2026-07-19. Metrics/tracing and transport-level request telemetry belong with the hosted MCP endpoint in Task 7; no public execution endpoint exists yet.

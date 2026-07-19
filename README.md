@@ -6,7 +6,7 @@ Nativara is a hackathon MVP that converts a REST/OpenAPI system into a small, sa
 
 ## Current status
 
-Tasks 1–6 are complete. Checkpoint A is approved, and the non-visual Open-Meteo flow now ingests, analyzes, reviews, publishes, and safely executes a validated read-only tool. Checkpoint B technical verification is complete and awaits human approval of runtime logs and errors before Task 7; see [`tasks/todo.md`](tasks/todo.md).
+Tasks 1–6 and Checkpoints A–B are complete. The non-visual Open-Meteo flow now ingests, analyzes, reviews, publishes, and safely executes a validated read-only tool. Phase 3 is ready to begin with Task 7; see [`tasks/todo.md`](tasks/todo.md).
 
 ## Requirements
 
