@@ -46,7 +46,7 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 - [x] Task 7: Adapt published interfaces to a hosted Streamable HTTP MCP endpoint.
   - Evidence: `pnpm --filter @ainative/mcp-adapter test`, `pnpm --filter @ainative/mcp-adapter typecheck`, `pnpm --filter web typecheck`, and `pnpm test:integration:mcp` passed on 2026-07-19.
 - [x] Task 8: Render accessible chart/table/card MCP App widgets.
-  - Evidence: `pnpm --filter @ainative/widget test` and `pnpm --filter @ainative/widget build` passed on 2026-07-19. The hosted adapter now exposes the official MCP Apps `ui://nativara/weather.html` resource and JSON fallback; `pnpm --filter @ainative/mcp-adapter test` and `pnpm --filter @ainative/mcp-adapter typecheck` passed on 2026-07-19.
+  - Evidence: `pnpm --filter @ainative/widget test` and `pnpm --filter @ainative/widget build` passed on 2026-07-19. The hosted adapter now exposes the official MCP Apps `ui://nativara/weather.html` resource and JSON fallback; `pnpm --filter @ainative/mcp-adapter test` and `pnpm --filter @ainative/mcp-adapter typecheck` passed on 2026-07-19. The current-conditions View was visually upgraded for the demo while preserving its validated data contract.
 - [x] Task 9: Build the guided review-and-publish dashboard.
   - Evidence: redesigned the authoring workflow and added the operations dashboard for persisted deployment IDs, published MCP endpoints, and instance-local active MCP calls. `pnpm --filter web test` and `pnpm --filter web build` passed on 2026-07-19.
 
