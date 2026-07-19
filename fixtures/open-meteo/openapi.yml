@@ -447,15 +447,15 @@ components:
           type: string
         temperature:
           type: float
-        wind_speed:
+        windspeed:
           type: float
-        wind_direction:
+        winddirection:
           type: float
-        weather_code:
+        weathercode:
           type: int
       required:
         - time
         - temperature
-        - wind_speed
-        - wind_direction
-        - weather_code
+        - windspeed
+        - winddirection
+        - weathercode

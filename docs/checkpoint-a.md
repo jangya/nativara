@@ -20,8 +20,8 @@ Checkpoint A was approved through the explicit request to begin and complete Tas
 ## Open-Meteo catalog review target
 
 - Snapshot: `packages/openapi/test/__snapshots__/normalize.test.ts.snap`
-- Source SHA-256: `d007f1b50941ea6ff12329a18a902a686b0c2b645e8d268974629b9e547463dd`
-- Catalog SHA-256: `5dfaa758fb1ddccf3943550ee348291e2f9abdc322d0b27ed0dbd2d50e29640b`
+- Source SHA-256: `3815ed7d0c413254503b377bf1905eaa9441fa7e2e73340cd9164fe136f21598`
+- Catalog SHA-256: `5973b89fb07b2bf6c861fb5b8610627c8c5b6b6a9a28b80397cb907ce16a1aa1`
 - Operations: one — `GET /v1/forecast`
 - Parameters: 10 declared query parameters; latitude and longitude are required.
 - Responses: declared `200` and `400` JSON responses.

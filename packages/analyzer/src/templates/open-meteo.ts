@@ -8,7 +8,7 @@ import type {
 } from "../provider.js";
 
 export const OPEN_METEO_CATALOG_HASH =
-  "4e23a2e2a522d4aa9a478ceb52508a4a573738d281461fcb35b323187426021b";
+  "5973b89fb07b2bf6c861fb5b8610627c8c5b6b6a9a28b80397cb907ce16a1aa1";
 
 const operationKey = "GET /v1/forecast";
 const publicForecastSafety = {
