@@ -90,6 +90,7 @@ export const DeploymentRecordSchema = z
     deploymentId: IdentifierSchema,
     interfaceId: IdentifierSchema,
     revision: z.number().int().positive(),
+    catalogHash: z.string().regex(/^[a-f0-9]{64}$/u),
     definition: AINativeInterfaceSchema,
     createdAt: TimestampSchema,
   })

@@ -283,6 +283,7 @@ export class ReviewRepository {
       deploymentId: `deployment-${published.interfaceId}-r${published.revision}`,
       interfaceId: published.interfaceId,
       revision: published.revision,
+      catalogHash: published.catalogHash,
       definition: published.definition,
       createdAt: this.#options.now(),
     });
