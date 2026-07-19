@@ -1,0 +1,24 @@
+{
+  "name": "@ainative/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ainative/analyzer": "workspace:*",
+    "@ainative/core": "workspace:*",
+    "@ainative/openapi": "workspace:*",
+    "mongodb": "^7.5.0",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
+  }
+}
