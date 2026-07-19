@@ -2,6 +2,27 @@ import { request as httpsRequest } from "node:https";
 
 import { RuntimeError } from "./errors.js";
 import type { HttpTransport } from "./execute.js";
+import type { ResolvedAddress } from "./network-policy.js";
+
+type LookupCallback = (
+  error: NodeJS.ErrnoException | null,
+  address: string | ResolvedAddress[],
+  family?: number,
+) => void;
+
+export function createPinnedLookup(target: ResolvedAddress) {
+  return (
+    _hostname: string,
+    options: number | { all?: boolean },
+    callback: LookupCallback,
+  ): void => {
+    if (typeof options !== "number" && options.all === true) {
+      callback(null, [target]);
+      return;
+    }
+    callback(null, target.address, target.family);
+  };
+}
 
 export const nodeHttpsTransport: HttpTransport = async (outbound) =>
   new Promise((resolve, reject) => {
@@ -19,8 +40,7 @@ export const nodeHttpsTransport: HttpTransport = async (outbound) =>
         headers: outbound.headers,
         signal: outbound.signal,
         servername: new URL(outbound.url).hostname,
-        lookup: (_hostname, _options, callback) =>
-          callback(null, outbound.target.address, outbound.target.family),
+        lookup: createPinnedLookup(outbound.target),
       },
       (response) => {
         const declaredLength = Number(response.headers["content-length"]);
