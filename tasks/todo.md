@@ -47,7 +47,8 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
   - Evidence: `pnpm --filter @ainative/mcp-adapter test`, `pnpm --filter @ainative/mcp-adapter typecheck`, `pnpm --filter web typecheck`, and `pnpm test:integration:mcp` passed on 2026-07-19.
 - [x] Task 8: Render accessible chart/table/card MCP App widgets.
   - Evidence: `pnpm --filter @ainative/widget test` and `pnpm --filter @ainative/widget build` passed on 2026-07-19.
-- [ ] Task 9: Build the guided review-and-publish dashboard.
+- [x] Task 9: Build the guided review-and-publish dashboard.
+  - Evidence: `pnpm --filter web test`, `pnpm --filter web build`, and `pnpm test:e2e:dashboard` passed on 2026-07-19.
 
 ### Checkpoint C: Demo experience
 

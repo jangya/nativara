@@ -40,7 +40,7 @@
 
 ## Planned applications and packages
 
-- `apps/web` dashboard and hosted MCP transport — review routes and the hosted MCP endpoint exist; visual dashboard remains planned.
+- `apps/web/src/app/page.tsx` — guided accessible source, deterministic-analysis review, safety, publishing, and connection-instructions dashboard.
 - `packages/mcp-adapter/src/adapter.ts` — maps enabled read-only persisted tools to MCP descriptors, resources, results, and stable public errors.
 - `packages/widget/src/App.tsx` — allowlisted accessible summary, table, and keyboard-readable chart renderer using declarative mappings only.
 - `packages/widget/src/bridge.ts` — own-property-only structured-content path resolver.
