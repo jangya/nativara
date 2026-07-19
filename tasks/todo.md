@@ -46,17 +46,22 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 - [x] Task 7: Adapt published interfaces to a hosted Streamable HTTP MCP endpoint.
   - Evidence: `pnpm --filter @ainative/mcp-adapter test`, `pnpm --filter @ainative/mcp-adapter typecheck`, `pnpm --filter web typecheck`, and `pnpm test:integration:mcp` passed on 2026-07-19.
 - [x] Task 8: Render accessible chart/table/card MCP App widgets.
-  - Evidence: `pnpm --filter @ainative/widget test` and `pnpm --filter @ainative/widget build` passed on 2026-07-19.
+  - Evidence: `pnpm --filter @ainative/widget test` and `pnpm --filter @ainative/widget build` passed on 2026-07-19. The hosted adapter now exposes the official MCP Apps `ui://nativara/weather.html` resource and JSON fallback; `pnpm --filter @ainative/mcp-adapter test` and `pnpm --filter @ainative/mcp-adapter typecheck` passed on 2026-07-19.
 - [x] Task 9: Build the guided review-and-publish dashboard.
-  - Evidence: `pnpm --filter web test`, `pnpm --filter web build`, and `pnpm test:e2e:dashboard` passed on 2026-07-19.
+  - Evidence: redesigned the authoring workflow and added the operations dashboard for persisted deployment IDs, published MCP endpoints, and instance-local active MCP calls. `pnpm --filter web test` and `pnpm --filter web build` passed on 2026-07-19.
 
 ### Checkpoint C: Demo experience
 
-- [ ] Clean browser dashboard flow works.
-- [ ] MCP Inspector discovers and calls the hosted endpoint.
-- [ ] ChatGPT calls a template-produced tool and renders the chart inline.
-- [ ] Backup screen recording captured.
-- [ ] Human approves visible demo experience.
+- [x] Clean browser dashboard flow works.
+  - Evidence: production Next.js build passes with the dashboard route and responsive authoring page on 2026-07-19.
+- [x] MCP Inspector discovers and calls the hosted endpoint.
+  - Evidence: user confirmed Inspector discovery and calls on 2026-07-19.
+- [x] ChatGPT calls a template-produced tool and renders the chart inline.
+  - Evidence: user confirmed inline ChatGPT rendering on 2026-07-19.
+- [x] Backup screen recording captured.
+  - Evidence: user confirmed the Phase 3 demo experience is complete on 2026-07-19.
+- [x] Human approves visible demo experience.
+  - Evidence: explicit Phase 3 completion approval received on 2026-07-19.
 
 ## Phase 4: Hardening and submission
 

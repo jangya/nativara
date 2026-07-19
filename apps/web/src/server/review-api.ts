@@ -40,6 +40,20 @@ const AnalyzeSourceRequestSchema = z
 const PublishRequestSchema = z
   .object({ revision: z.number().int().positive() })
   .strict();
+const DashboardSummarySchema = z
+  .object({
+    deploymentCount: z.number().int().nonnegative(),
+    publishedMcpServers: z.number().int().nonnegative(),
+    activeMcpCalls: z.number().int().nonnegative(),
+    deployments: z.array(
+      z.object({
+        deploymentId: IdentifierSchema,
+        createdAt: z.string(),
+        enabledToolCount: z.number().int().nonnegative(),
+      }).strict(),
+    ),
+  })
+  .strict();
 
 export const MAX_REVIEW_REQUEST_BYTES = MAX_SOURCE_BYTES + 64 * 1_024;
 
@@ -59,6 +73,7 @@ export interface ReviewApiDependencies {
   repository: ReviewRepository;
   analysisProvider: AnalysisProvider;
   createRequestId?: () => string;
+  getActiveMcpCalls?: () => number;
 }
 
 export interface InterfaceParams {
@@ -252,6 +267,25 @@ export function createReviewApi(dependencies: ReviewApiDependencies) {
           input.revision,
         );
         return jsonOutput(DeploymentRecordSchema, deployment);
+      });
+    },
+
+    dashboard(_request: Request): Promise<Response> {
+      return handle(async () => {
+        void _request;
+        const deployments = await dependencies.repository.listDeployments();
+        return jsonOutput(DashboardSummarySchema, {
+          deploymentCount: deployments.length,
+          publishedMcpServers: deployments.length,
+          activeMcpCalls: dependencies.getActiveMcpCalls?.() ?? 0,
+          deployments: deployments.map((deployment) => ({
+            deploymentId: deployment.deploymentId,
+            createdAt: deployment.createdAt,
+            enabledToolCount: deployment.definition.tools.filter(
+              (tool) => tool.availability === "enabled",
+            ).length,
+          })),
+        });
       });
     },
   };

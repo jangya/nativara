@@ -162,6 +162,16 @@ export class MongoReviewStore implements ReviewStore {
     return stored === null ? null : DeploymentRecordSchema.parse(stored.record);
   }
 
+  public async listDeployments(): Promise<DeploymentRecord[]> {
+    const deployments = await this.#deployments
+      .find({})
+      .sort({ "record.createdAt": -1 })
+      .toArray();
+    return deployments.map((deployment) =>
+      DeploymentRecordSchema.parse(deployment.record),
+    );
+  }
+
   public async insertDeployment(
     deployment: DeploymentRecord,
   ): Promise<boolean> {

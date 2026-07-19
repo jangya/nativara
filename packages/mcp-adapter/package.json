@@ -3,8 +3,23 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit -p tsconfig.json", "build": "tsc -p tsconfig.json" },
-  "dependencies": { "@ainative/core": "workspace:*", "@ainative/db": "workspace:*", "@ainative/openapi": "workspace:*", "@ainative/runtime": "workspace:*" },
-  "devDependencies": { "typescript": "^6.0.3", "vitest": "^4.1.10" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ainative/core": "workspace:*",
+    "@ainative/db": "workspace:*",
+    "@ainative/openapi": "workspace:*",
+    "@ainative/runtime": "workspace:*",
+    "@modelcontextprotocol/ext-apps": "^1.7.4"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
+  }
 }

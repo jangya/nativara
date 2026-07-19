@@ -29,6 +29,8 @@
 - `apps/web/src/server/container.ts` — lazy MongoDB-backed route dependencies with sanitized initialization failures.
 - `apps/web/src/app/api/` — Next.js route-handler entry points for sources and interface review/publishing.
 - `apps/web/src/app/mcp/[deploymentId]/route.ts` — stateless hosted MCP JSON-RPC endpoint that resolves only persisted deployment and catalog identifiers.
+- `apps/web/src/app/api/dashboard/route.ts` — operations summary for persisted deployments and the instance-local active MCP call gauge.
+- `apps/web/src/server/mcp-activity.ts` — minimal active MCP request gauge for the current application instance.
 - `apps/web/src/server/review-api.test.ts` — public API workflow, boundary, idempotence, and error-envelope tests.
 - `packages/runtime/src/build-request.ts` — constrained OpenAPI parameter mapping and request construction for published read-only GET operations.
 - `packages/runtime/src/network-policy.ts` — HTTPS DNS resolution policy with private/reserved address rejection and connection pinning.
@@ -41,8 +43,10 @@
 ## Planned applications and packages
 
 - `apps/web/src/app/page.tsx` — guided accessible source, deterministic-analysis review, safety, publishing, and connection-instructions dashboard.
-- `packages/mcp-adapter/src/adapter.ts` — maps enabled read-only persisted tools to MCP descriptors, resources, results, and stable public errors.
+- `packages/mcp-adapter/src/adapter.ts` — maps enabled read-only persisted tools to MCP descriptors, standards-based `ui://` resources, JSON fallbacks, and stable public errors.
 - `packages/widget/src/App.tsx` — allowlisted accessible summary, table, and keyboard-readable chart renderer using declarative mappings only.
 - `packages/widget/src/bridge.ts` — own-property-only structured-content path resolver.
+- `packages/widget/src/weather-app.ts` — MCP Apps SDK View that renders Open-Meteo current conditions, daily cards, or hourly tables from structured tool results.
+- `packages/widget/scripts/build-weather-widget.mjs` — minimal single-file HTML widget bundle build.
 
 Remaining package entry points will be added here only after they exist.

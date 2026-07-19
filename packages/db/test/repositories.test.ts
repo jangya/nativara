@@ -102,6 +102,13 @@ describe("ReviewRepository", () => {
     expect(first.deploymentId).toBe("deployment-interface-2-r1");
   });
 
+  it("lists published deployments for the operations dashboard", async () => {
+    const { ready, repository } = await createReadyInterface();
+    const deployment = await repository.publish(ready.interfaceId, ready.revision);
+
+    await expect(repository.listDeployments()).resolves.toEqual([deployment]);
+  });
+
   it("creates a new review revision when a published interface is edited", async () => {
     const { ready, repository } = await createReadyInterface();
     await repository.publish(ready.interfaceId, ready.revision);

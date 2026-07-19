@@ -149,6 +149,21 @@ describe("review API", () => {
     expect(edited.definition.revision).toBe(2);
   });
 
+  it("returns published deployment counts and active MCP calls for the dashboard", async () => {
+    const { api, draft } = await createReadyInterface();
+    await api.publish(jsonRequest("/publish", { revision: draft.revision }), {
+      id: draft.interfaceId,
+    });
+
+    const response = await api.dashboard(new Request("http://localhost/api/dashboard"));
+
+    await expect(response.json()).resolves.toMatchObject({
+      deploymentCount: 1,
+      publishedMcpServers: 1,
+      activeMcpCalls: 0,
+    });
+  });
+
   it("validates malformed route input and returns no internal details", async () => {
     const { api } = await setupApi();
     const response = await api.analyzeSource(

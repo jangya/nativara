@@ -101,6 +101,12 @@ export class MemoryReviewStore implements ReviewStore {
     return deployment === undefined ? null : clone(deployment);
   }
 
+  public async listDeployments(): Promise<DeploymentRecord[]> {
+    return [...this.#deployments.values()]
+      .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
+      .map(clone);
+  }
+
   public async insertDeployment(
     deployment: DeploymentRecord,
   ): Promise<boolean> {

@@ -30,5 +30,6 @@ export interface ReviewStore {
     interfaceId: string,
     revision: number,
   ): Promise<DeploymentRecord | null>;
+  listDeployments(): Promise<DeploymentRecord[]>;
   insertDeployment(deployment: DeploymentRecord): Promise<boolean>;
 }

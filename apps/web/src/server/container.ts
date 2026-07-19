@@ -7,6 +7,7 @@ import { MongoClient } from "mongodb";
 import { z } from "zod";
 
 import { createReviewApi, type ReviewApi } from "./review-api.js";
+import { getActiveMcpCalls } from "./mcp-activity.js";
 
 const EnvironmentSchema = z.object({
   MONGODB_URI: z.string().min(1),
@@ -26,6 +27,7 @@ async function createApi(): Promise<ReviewApi> {
   return createReviewApi({
     repository,
     analysisProvider: new TemplateAnalysisProvider(),
+    getActiveMcpCalls,
   });
 }
 

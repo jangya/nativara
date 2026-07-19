@@ -87,6 +87,10 @@ export class ReviewRepository {
     return source ?? fail("NOT_FOUND", "Source not found.");
   }
 
+  public async listDeployments(): Promise<DeploymentRecord[]> {
+    return this.#store.listDeployments();
+  }
+
   public async startAnalysis(
     sourceId: string,
   ): Promise<AnalyzingInterfaceRevision> {

@@ -1,6 +1,7 @@
 import { createMcpAdapter } from "@ainative/mcp-adapter";
 import { MongoReviewStore, ReviewRepository } from "@ainative/db";
 import { MongoClient } from "mongodb";
+import { trackMcpCall } from "../../../server/mcp-activity.js";
 
 interface Context { params: Promise<{ deploymentId: string }>; }
 
@@ -23,7 +24,9 @@ async function handle(request: Request, context: Context): Promise<Response> {
   const { deploymentId } = await context.params;
   let body: unknown;
   try { body = await request.json(); } catch { return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32000, message: "The MCP request is invalid.", data: { code: "INVALID_REQUEST" } } }, { status: 400 }); }
-  const response = await createMcpAdapter({ loadDeployment })(deploymentId, body);
+  const response = await trackMcpCall(() =>
+    createMcpAdapter({ loadDeployment })(deploymentId, body),
+  );
   return Response.json(response, { headers: { "cache-control": "no-store" } });
 }
 

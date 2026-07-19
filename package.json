@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm run typecheck",
+    "build": "pnpm --filter @ainative/widget build && pnpm run typecheck",
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
