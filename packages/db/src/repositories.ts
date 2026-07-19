@@ -184,6 +184,15 @@ export class ReviewRepository {
     return this.#store.getInterfaceRevision(interfaceId, revision);
   }
 
+  public async getDeployment(deploymentId: string): Promise<DeploymentRecord> {
+    const match = /^deployment-(.+)-r([1-9][0-9]*)$/u.exec(deploymentId);
+    if (match === null) {
+      return fail("NOT_FOUND", "Deployment not found.");
+    }
+    const deployment = await this.#store.getDeployment(match[1]!, Number(match[2]));
+    return deployment ?? fail("NOT_FOUND", "Deployment not found.");
+  }
+
   public async editTool(
     interfaceId: string,
     toolId: string,

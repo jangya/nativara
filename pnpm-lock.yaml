@@ -44,9 +44,15 @@ importers:
       '@ainative/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@ainative/mcp-adapter':
+        specifier: workspace:*
+        version: link:../../packages/mcp-adapter
       '@ainative/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@ainative/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
       mongodb:
         specifier: ^7.5.0
         version: 7.5.0
@@ -125,6 +131,28 @@ importers:
       zod:
         specifier: ^4.2.1
         version: 4.4.3
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@26.1.1)(vite@8.1.5(@types/node@26.1.1)(yaml@2.9.0))
+
+  packages/mcp-adapter:
+    dependencies:
+      '@ainative/core':
+        specifier: workspace:*
+        version: link:../core
+      '@ainative/db':
+        specifier: workspace:*
+        version: link:../db
+      '@ainative/openapi':
+        specifier: workspace:*
+        version: link:../openapi
+      '@ainative/runtime':
+        specifier: workspace:*
+        version: link:../runtime
     devDependencies:
       typescript:
         specifier: ^6.0.3

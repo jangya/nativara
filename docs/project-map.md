@@ -28,6 +28,7 @@
 - `apps/web/src/server/review-api.ts` — validated ingestion, analysis, review, and publish HTTP contracts with common error envelopes.
 - `apps/web/src/server/container.ts` — lazy MongoDB-backed route dependencies with sanitized initialization failures.
 - `apps/web/src/app/api/` — Next.js route-handler entry points for sources and interface review/publishing.
+- `apps/web/src/app/mcp/[deploymentId]/route.ts` — stateless hosted MCP JSON-RPC endpoint that resolves only persisted deployment and catalog identifiers.
 - `apps/web/src/server/review-api.test.ts` — public API workflow, boundary, idempotence, and error-envelope tests.
 - `packages/runtime/src/build-request.ts` — constrained OpenAPI parameter mapping and request construction for published read-only GET operations.
 - `packages/runtime/src/network-policy.ts` — HTTPS DNS resolution policy with private/reserved address rejection and connection pinning.
@@ -39,8 +40,8 @@
 
 ## Planned applications and packages
 
-- `apps/web` dashboard and hosted MCP transport — review API routes now exist; visual dashboard and MCP routes remain planned.
-- `packages/mcp-adapter` — core representation to MCP tools/results/resources.
+- `apps/web` dashboard and hosted MCP transport — review routes and the hosted MCP endpoint exist; visual dashboard remains planned.
+- `packages/mcp-adapter/src/adapter.ts` — maps enabled read-only persisted tools to MCP descriptors, resources, results, and stable public errors.
 - `packages/widget` — allowlisted React summary, table, and chart components.
 
 Remaining package entry points will be added here only after they exist.

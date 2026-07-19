@@ -15,6 +15,8 @@
     "@ainative/core": "workspace:*",
     "@ainative/db": "workspace:*",
     "@ainative/openapi": "workspace:*",
+    "@ainative/mcp-adapter": "workspace:*",
+    "@ainative/runtime": "workspace:*",
     "mongodb": "^7.5.0",
     "next": "16.2.10",
     "react": "19.2.7",

@@ -13,7 +13,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "test:integration:mcp": "pnpm --filter @ainative/mcp-adapter test",
+    "test:e2e:dashboard": "pnpm --filter web test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

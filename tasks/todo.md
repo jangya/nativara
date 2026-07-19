@@ -43,7 +43,8 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 
 ## Phase 3: Agent-native visual experience
 
-- [ ] Task 7: Adapt published interfaces to a hosted Streamable HTTP MCP endpoint.
+- [x] Task 7: Adapt published interfaces to a hosted Streamable HTTP MCP endpoint.
+  - Evidence: `pnpm --filter @ainative/mcp-adapter test`, `pnpm --filter @ainative/mcp-adapter typecheck`, `pnpm --filter web typecheck`, and `pnpm test:integration:mcp` passed on 2026-07-19.
 - [ ] Task 8: Render accessible chart/table/card MCP App widgets.
 - [ ] Task 9: Build the guided review-and-publish dashboard.
 
