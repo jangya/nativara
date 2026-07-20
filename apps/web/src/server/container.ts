@@ -18,12 +18,35 @@ let apiPromise: Promise<ReviewApi> | undefined;
 
 async function createApi(): Promise<ReviewApi> {
   const environment = EnvironmentSchema.parse(process.env);
+  console.error("[DEBUG] Environment parsed:", {
+    MONGODB_URI: environment.MONGODB_URI ? "***" : "MISSING",
+    MONGODB_DATABASE: environment.MONGODB_DATABASE,
+  });
+  
   const client = new MongoClient(environment.MONGODB_URI);
-  await client.connect();
-  const repository = new ReviewRepository(
-    new MongoReviewStore(client.db(environment.MONGODB_DATABASE)),
-  );
-  await repository.ensureIndexes();
+  console.error("[DEBUG] MongoClient created, attempting connection...");
+  
+  try {
+    await client.connect();
+    console.error("[DEBUG] MongoDB connected successfully");
+  } catch (err) {
+    console.error("[ERROR] MongoDB connection failed:", err);
+    throw err;
+  }
+  
+  try {
+    const repository = new ReviewRepository(
+      new MongoReviewStore(client.db(environment.MONGODB_DATABASE)),
+    );
+    console.error("[DEBUG] ReviewRepository created");
+    
+    await repository.ensureIndexes();
+    console.error("[DEBUG] Indexes ensured");
+  } catch (err) {
+    console.error("[ERROR] Repository setup failed:", err);
+    throw err;
+  }
+  
   return createReviewApi({
     repository,
     analysisProvider: new TemplateAnalysisProvider(),
@@ -33,6 +56,7 @@ async function createApi(): Promise<ReviewApi> {
 
 export function getReviewApi(): Promise<ReviewApi> {
   apiPromise ??= createApi().catch((error: unknown) => {
+    console.error("[ERROR] API creation failed:", error);
     apiPromise = undefined;
     throw error;
   });
@@ -45,7 +69,8 @@ export async function handleReviewRoute(
 ): Promise<Response> {
   try {
     return await action(await loadApi());
-  } catch {
+  } catch (error) {
+    console.error("[CATCH] Route handler error:", error);
     const envelope = ErrorEnvelopeSchema.parse({
       error: {
         code: "INTERNAL_ERROR",
@@ -56,3 +81,4 @@ export async function handleReviewRoute(
     return Response.json(envelope, { status: 500 });
   }
 }
+
