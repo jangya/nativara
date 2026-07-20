@@ -34,8 +34,9 @@ async function createApi(): Promise<ReviewApi> {
     throw err;
   }
   
+  let repository: ReviewRepository;
   try {
-    const repository = new ReviewRepository(
+    repository = new ReviewRepository(
       new MongoReviewStore(client.db(environment.MONGODB_DATABASE)),
     );
     console.error("[DEBUG] ReviewRepository created");
@@ -81,4 +82,3 @@ export async function handleReviewRoute(
     return Response.json(envelope, { status: 500 });
   }
 }
-

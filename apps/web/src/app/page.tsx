@@ -507,8 +507,6 @@ export default function Page() {
 
   useEffect(() => {
     void refreshDashboard();
-    const interval = window.setInterval(() => void refreshDashboard(), 10_000);
-    return () => window.clearInterval(interval);
   }, []);
   async function analyse() {
     setBusy(true);
