@@ -17,7 +17,9 @@
     "typecheck": "tsc --noEmit",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "test:integration:mcp": "pnpm --filter @ainative/mcp-adapter test",
-    "test:e2e:dashboard": "pnpm --filter web test"
+    "test:e2e:dashboard": "pnpm --filter web test",
+    "test:e2e:hosted": "node scripts/verify-hosted.mjs",
+    "test:security": "pnpm --filter web test -- mcp-rate-limit.test.ts security-config.test.ts review-api.test.ts && pnpm --filter @ainative/openapi test && pnpm --filter @ainative/runtime test && pnpm --filter @ainative/widget test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

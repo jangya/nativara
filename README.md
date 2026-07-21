@@ -156,6 +156,8 @@ pnpm build
 pnpm start
 ```
 
+Copy [`.env.example`](.env.example) to `.env.local` for the local MongoDB settings. For architecture, security posture, a reproducible hosted check, and the recording script, see [`docs/architecture.md`](docs/architecture.md), [`docs/threat-model.md`](docs/threat-model.md), [`docs/verification.md`](docs/verification.md), and [`docs/demo-script.md`](docs/demo-script.md).
+
 ### Quality commands
 
 | Command | Purpose |
@@ -166,6 +168,7 @@ pnpm start
 | `pnpm build` | Build the widget and production web app |
 | `pnpm verify` | Run lint, typecheck, tests, and the production build |
 | `pnpm test:integration:mcp` | Run MCP adapter integration tests |
+| `pnpm test:e2e:hosted` | Verify the public Railway dashboard, MCP tools, widget resource, and a real weather call |
 
 ## Building with Codex and GPT-5.6
 
