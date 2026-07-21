@@ -70,13 +70,14 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
   - Deployment contract: use `pnpm build` from the workspace root and `pnpm start` to run the web app; the build produces the widget bundle before building Next.js.
   - UI update: the authoring workspace now shares the landing-page inspection visual system and includes a weather-output example image; `pnpm build` and `pnpm lint` passed on 2026-07-21.
 - [x] Task 11: Complete focused threat review and security regression tests.
-  - Evidence: added `docs/threat-model.md`; added fixed-window MCP rate-limit regression tests, browser-security configuration checks, and existing OpenAPI/runtime/widget boundary suites to `pnpm test:security`. The public MCP route now enforces 60 requests/minute per deployment in each application instance; public error logging no longer emits database details; the document shell no longer loads third-party analytics; and baseline response security headers are configured. `pnpm test:security` and `pnpm audit --prod` passed on 2026-07-21.
+  - Evidence: added `docs/threat-model.md`; added fixed-window MCP rate-limit regression tests, browser-security configuration checks, and existing OpenAPI/runtime/widget boundary suites to `pnpm test:security`. The public MCP route now enforces 60 requests/minute per deployment in each application instance; public error logging no longer emits database details; the document shell no longer loads third-party analytics; and baseline response security headers are configured. `pnpm test:security` and `pnpm audit --prod` passed on 2026-07-21. Railway deployed the revision and served the expected security headers.
 - [x] Task 12: Finalize reproducible setup, architecture, verification, and demo docs.
   - Evidence: added `.env.example`, `docs/architecture.md`, `docs/verification.md`, `docs/demo-script.md`, `docs/threat-model.md`, and `pnpm test:e2e:hosted`. The hosted verifier passed against Railway on 2026-07-21, confirming the dashboard, four MCP tools, widget resource, and a real Open-Meteo call. The README now contains the public judge path and Codex/GPT-5.6 narrative.
 
 ### Checkpoint D: Complete
 
-- [ ] `pnpm verify` passes from a clean checkout.
+- [x] `pnpm verify` passes from a clean checkout.
+  - Evidence: `pnpm install --frozen-lockfile` followed by `pnpm verify` passed in a temporary detached worktree on 2026-07-21 (17 test files, 81 tests, widget and Next.js production builds).
 - [x] Hosted runtime behavior is verified against real Open-Meteo responses.
   - Evidence: `pnpm test:e2e:hosted` passed against Railway on 2026-07-21.
 - [ ] Three-minute demo recording matches the deployed revision.
