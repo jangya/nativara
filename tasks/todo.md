@@ -67,6 +67,8 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 
 - [ ] Task 10: Deploy and verify the hosted end-to-end demo.
   - Evidence: fixed the merged Railway debug-logging build regression and removed automatic dashboard polling; `pnpm --filter web test -- page.test.ts`, `pnpm build`, and `pnpm lint` passed on 2026-07-20. Redeployment and hosted verification remain pending.
+  - Deployment contract: use `pnpm build` from the workspace root and `pnpm start` to run the web app; the build produces the widget bundle before building Next.js.
+  - UI update: the authoring workspace now shares the landing-page inspection visual system and includes a weather-output example image; `pnpm build` and `pnpm lint` passed on 2026-07-21.
 - [ ] Task 11: Complete focused threat review and security regression tests.
 - [ ] Task 12: Finalize reproducible setup, architecture, verification, and demo docs.
 

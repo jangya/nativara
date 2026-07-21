@@ -24,6 +24,10 @@ The plan optimizes for a polished OpenAI Build Week submission by July 21, 2026,
 - ChatGPT can call at least one template-produced tool and render an inline, interactive chart from structured tool output.
 - The repository has a one-command local setup, fixtures, automated tests, and a reproducible demo script.
 
+## Deployment convention
+
+The workspace root is the deployment build context. `pnpm build` first builds the MCP App widget, then the Next.js application, then type-checks the workspace. `pnpm dev` and `pnpm start` delegate to `apps/web` for local development and production startup respectively.
+
 ## Architecture decisions
 
 ### 1. One deployable application, explicit package boundaries

@@ -495,6 +495,7 @@ export default function Page() {
   const [deployment, setDeployment] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
+  const [isOutputPreviewOpen, setIsOutputPreviewOpen] = useState(false);
 
   async function refreshDashboard() {
     try {
@@ -560,40 +561,323 @@ export default function Page() {
   }
   return (
     <main className={styles.page}>
+      <nav className={styles.nav} aria-label="Main navigation">
+        <a className={styles.brand} href="#top">
+          <span aria-hidden="true">N</span> nativara
+        </a>
+        <div>
+          <a href="#how-it-works">How it works</a>
+          <a href="#author-title">Workspace</a>
+          <a className={styles.navAction} href="#author-title">
+            Open workspace
+          </a>
+        </div>
+      </nav>
+      <section className={styles.hero} id="top">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>Interface inspection desk</p>
+          <h1>
+            Bring your existing system. <em>Make it AI-native.</em>
+          </h1>
+          <p>
+            Review an OpenAPI contract, publish safe read-only tools, and give
+            compatible AI clients a visual interface—not just JSON.
+          </p>
+          <div className={styles.heroActions}>
+            <a className={styles.heroPrimary} href="#author-title">
+              Inspect a specification <span aria-hidden="true">→</span>
+            </a>
+            <a className={styles.heroSecondary} href="#how-it-works">
+              See the workflow
+            </a>
+          </div>
+        </div>
+        <figure className={styles.outputExample}>
+          <button type="button" className={styles.outputPreviewButton} onClick={() => setIsOutputPreviewOpen(true)} aria-label="Open the weather output example in a larger view"><img src="/weather-output-example.png" alt="Example Nativara weather result rendered in an AI client" /></button>
+          <figcaption>
+            Structured data, rendered as a usable interface. Select to enlarge.
+          </figcaption>
+        </figure>
+      </section>
+      {isOutputPreviewOpen && <div className={styles.previewOverlay} role="dialog" aria-modal="true" aria-label="Expanded weather output example"><div className={styles.previewDialog}><button type="button" className={styles.closePreview} onClick={() => setIsOutputPreviewOpen(false)}>Close preview <span aria-hidden="true">×</span></button><img src="/weather-output-example.png" alt="Example Nativara weather result rendered in an AI client" /></div></div>}
+      <section className={styles.briefing} aria-labelledby="briefing-title">
+        <div className={styles.briefingHead}>
+          <p className={styles.eyebrow}>What Nativara changes</p>
+          <h2 id="briefing-title">
+            From API contract to a reviewed, visual MCP interface.
+          </h2>
+          <p>
+            Instead of a bespoke connector and a prompt that hopes for the right
+            endpoint, Nativara validates what can be exposed before an agent
+            ever calls it.
+          </p>
+        </div>
+        <div className={styles.comparison}>
+          <article>
+            <p className={styles.cardLabel}>Without Nativara</p>
+            <ol>
+              <li>Build a connector for each API</li>
+              <li>Hand-craft prompts and tool definitions</li>
+              <li>Trust the agent with raw endpoints</li>
+            </ol>
+          </article>
+          <article>
+            <p className={styles.cardLabel}>With Nativara</p>
+            <ol>
+              <li>Specify an OpenAPI 3.x contract</li>
+              <li>Review grounded tool proposals</li>
+              <li>Publish an immutable, read-only MCP endpoint</li>
+            </ol>
+          </article>
+        </div>
+        <div className={styles.briefGrid}>
+          <article>
+            <p className={styles.cardLabel}>The workflow</p>
+            <ol className={styles.numbered}>
+              <li>
+                <b>Specify</b>
+                <span>Paste or load the bundled OpenAPI sample.</span>
+              </li>
+              <li>
+                <b>Analyse</b>
+                <span>Normalize operations and propose tools with the deterministic Open-Meteo template.</span>
+              </li>
+              <li>
+                <b>Review</b>
+                <span>Inspect safety and disabled operations.</span>
+              </li>
+              <li>
+                <b>Publish</b>
+                <span>Create a versioned Streamable HTTP endpoint.</span>
+              </li>
+              <li>
+                <b>Connect</b>
+                <span>Use it from a compatible MCP client.</span>
+              </li>
+            </ol>
+          </article>
+          <article>
+            <p className={styles.cardLabel}>The safety bar</p>
+            <ul className={styles.guarantees}>
+              <li>
+                <b>Validated bindings</b>
+                <span>Invented operations and parameters are rejected.</span>
+              </li>
+              <li>
+                <b>Read-only by default</b>
+                <span>Writes and destructive operations remain disabled.</span>
+              </li>
+              <li>
+                <b>No runtime code generation</b>
+                <span>Published tools map to reviewed operations.</span>
+              </li>
+            </ul>
+          </article>
+          <article>
+            <p className={styles.cardLabel}>Future scope</p>
+            <ul className={styles.guarantees}>
+              <li>
+                <b>LLM-assisted analysis</b>
+                <span>Propose tools for arbitrary APIs through structured LLM output, then apply the same deterministic validation before publishing.</span>
+              </li>
+              <li>
+                <b>Generated skills</b>
+                <span>Plain-language guidance on tool sequencing, preferences, and caveats.</span>
+              </li>
+              <li>
+                <b>More source formats</b>
+                <span>Documentation, GraphQL, and database schemas.</span>
+              </li>
+              <li>
+                <b>More protocol adapters</b>
+                <span>One validated interface, beyond MCP.</span>
+              </li>
+              <li>
+                <b>Reusable interface bundles</b>
+                <span>Share reviewed toolsets across teams.</span>
+              </li>
+            </ul>
+            <small>Roadmap items are not implemented in this demo.</small>
+          </article>
+        </div>
+      </section>
       <header className={styles.header}>
-        <div><p className={styles.eyebrow}>AI-native interface operations</p><h1>Nativara</h1><p>Turn a reviewed OpenAPI contract into a safe, visual MCP endpoint.</p></div>
-        <span className={styles.status}><i />System ready</span>
+        <div>
+          <p className={styles.eyebrow}>AI-native interface operations</p>
+          <h1>Nativara</h1>
+          <p>
+            Turn a reviewed OpenAPI contract into a safe, visual MCP endpoint.
+          </p>
+        </div>
+        <span className={styles.status}>
+          <i />
+          System ready
+        </span>
       </header>
 
-      <section className={styles.dashboard} aria-labelledby="operations-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Operations</p><h2 id="operations-title">Published interface health</h2></div><button className={styles.quietButton} type="button" onClick={() => void refreshDashboard()}>Refresh</button></div>
-        <div className={styles.metrics}>
-          <article><span>Deployment IDs</span><strong>{dashboard?.deploymentCount ?? "—"}</strong><small>Stored in MongoDB</small></article>
-          <article><span>Published MCP endpoints</span><strong>{dashboard?.publishedMcpServers ?? "—"}</strong><small>Ready for compatible clients</small></article>
-          <article><span>Active MCP calls</span><strong>{dashboard?.activeMcpCalls ?? "—"}</strong><small>This application instance</small></article>
+      <section
+        className={styles.dashboard}
+        id="how-it-works"
+        aria-labelledby="operations-title"
+      >
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.eyebrow}>Operations</p>
+            <h2 id="operations-title">Published interface health</h2>
+          </div>
+          <button
+            className={styles.quietButton}
+            type="button"
+            onClick={() => void refreshDashboard()}
+          >
+            Refresh
+          </button>
         </div>
-        {dashboard !== null && dashboard.deployments.length > 0 && <div className={styles.deploymentList}><h3>Recent deployments</h3>{dashboard.deployments.slice(0, 3).map((item) => <div key={item.deploymentId}><code>{item.deploymentId}</code><span>{item.enabledToolCount} enabled tools · {new Date(item.createdAt).toLocaleDateString()}</span></div>)}</div>}
+        <div className={styles.metrics}>
+          <article>
+            <span>Deployment IDs</span>
+            <strong>{dashboard?.deploymentCount ?? "—"}</strong>
+            <small>Stored in MongoDB</small>
+          </article>
+          <article>
+            <span>Published MCP endpoints</span>
+            <strong>{dashboard?.publishedMcpServers ?? "—"}</strong>
+            <small>Ready for compatible clients</small>
+          </article>
+          <article>
+            <span>Active MCP calls</span>
+            <strong>{dashboard?.activeMcpCalls ?? "—"}</strong>
+            <small>This application instance</small>
+          </article>
+        </div>
+        {dashboard !== null && dashboard.deployments.length > 0 && (
+          <div className={styles.deploymentList}>
+            <h3>Recent deployments</h3>
+            {dashboard.deployments.slice(0, 3).map((item) => (
+              <div key={item.deploymentId}>
+                <code>{item.deploymentId}</code>
+                <span>
+                  {item.enabledToolCount} enabled tools ·{" "}
+                  {new Date(item.createdAt).toLocaleDateString()}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className={styles.workspace} aria-labelledby="author-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Author</p><h2 id="author-title">Create an interface</h2></div><span className={styles.step}>{review === null ? "01 · Specify" : deployment === null ? "02 · Review" : "03 · Published"}</span></div>
-        <label htmlFor="source">OpenAPI 3.x document</label>
-        <textarea id="source" value={source} onChange={(event) => setSource(event.target.value)} rows={12} placeholder="Paste an OpenAPI 3.x document" />
-        <div className={styles.actions}>
-          <button className={styles.secondaryButton} type="button" onClick={() => setSource(sampleOpenApi)} disabled={busy}>Load Open-Meteo sample</button>
-          <button className={styles.primaryButton} type="button" onClick={analyse} disabled={busy || source.trim() === ""}>{busy ? "Working…" : "Analyse specification"}</button>
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.eyebrow}>Author</p>
+            <h2 id="author-title">Create an interface</h2>
+          </div>
+          <span className={styles.step}>
+            {review === null
+              ? "01 · Specify"
+              : deployment === null
+                ? "02 · Review"
+                : "03 · Published"}
+          </span>
         </div>
-        {message && <p className={styles.alert} role="alert">{message}</p>}
+        <label htmlFor="source">OpenAPI 3.x document</label>
+        <textarea
+          id="source"
+          value={source}
+          onChange={(event) => setSource(event.target.value)}
+          rows={12}
+          placeholder="Paste an OpenAPI 3.x document"
+        />
+        <div className={styles.actions}>
+          <button
+            className={styles.secondaryButton}
+            type="button"
+            onClick={() => setSource(sampleOpenApi)}
+            disabled={busy}
+          >
+            Load Open-Meteo sample
+          </button>
+          <button
+            className={styles.primaryButton}
+            type="button"
+            onClick={analyse}
+            disabled={busy || source.trim() === ""}
+          >
+            {busy ? "Working…" : "Analyse specification"}
+          </button>
+        </div>
+        {message && (
+          <p className={styles.alert} role="alert">
+            {message}
+          </p>
+        )}
       </section>
 
-      {review && <section className={styles.workspace} aria-labelledby="review-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Review</p><h2 id="review-title">Proposed MCP tools</h2></div><span className={styles.step}>{review.definition.tools.filter((tool) => tool.availability === "enabled").length} enabled</span></div>
-        <p className={styles.helper}>Deterministic Open-Meteo analysis only. Runtime LLM analysis is not enabled.</p>
-        <ul className={styles.toolList}>{review.definition.tools.map((tool) => <li key={tool.id}><div><strong>{tool.title}</strong><p>{tool.disabledReason ?? tool.safety.rationale}</p></div><span data-state={tool.availability}>{tool.availability}</span></li>)}</ul>
-        <button className={styles.primaryButton} type="button" onClick={publish} disabled={busy || review.status !== "REVIEW_READY"}>Publish read-only interface</button>
-      </section>}
+      {review && (
+        <section className={styles.workspace} aria-labelledby="review-title">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>Review</p>
+              <h2 id="review-title">Proposed MCP tools</h2>
+            </div>
+            <span className={styles.step}>
+              {
+                review.definition.tools.filter(
+                  (tool) => tool.availability === "enabled",
+                ).length
+              }{" "}
+              enabled
+            </span>
+          </div>
+          <p className={styles.helper}>
+            Deterministic Open-Meteo analysis only. Runtime LLM analysis is not
+            enabled.
+          </p>
+          <ul className={styles.toolList}>
+            {review.definition.tools.map((tool) => (
+              <li key={tool.id}>
+                <div>
+                  <strong>{tool.title}</strong>
+                  <p>{tool.disabledReason ?? tool.safety.rationale}</p>
+                </div>
+                <span data-state={tool.availability}>{tool.availability}</span>
+              </li>
+            ))}
+          </ul>
+          <button
+            className={styles.primaryButton}
+            type="button"
+            onClick={publish}
+            disabled={busy || review.status !== "REVIEW_READY"}
+          >
+            Publish read-only interface
+          </button>
+        </section>
+      )}
 
-      {deployment && <section className={styles.connection} aria-labelledby="connection-title"><p className={styles.eyebrow}>Connect</p><h2 id="connection-title">Your MCP endpoint is live</h2><p>Use this Streamable HTTP endpoint in ChatGPT, Inspector, or another compatible client.</p><div><input aria-label="MCP endpoint" readOnly value={deployment} /><button className={styles.primaryButton} type="button" onClick={() => navigator.clipboard.writeText(deployment)}>Copy endpoint</button></div></section>}
+      {deployment && (
+        <section
+          className={styles.connection}
+          aria-labelledby="connection-title"
+        >
+          <p className={styles.eyebrow}>Connect</p>
+          <h2 id="connection-title">Your MCP endpoint is live</h2>
+          <p>
+            Use this Streamable HTTP endpoint in ChatGPT, Inspector, or another
+            compatible client.
+          </p>
+          <div>
+            <input aria-label="MCP endpoint" readOnly value={deployment} />
+            <button
+              className={styles.primaryButton}
+              type="button"
+              onClick={() => navigator.clipboard.writeText(deployment)}
+            >
+              Copy endpoint
+            </button>
+          </div>
+        </section>
+      )}
     </main>
   );
 }
