@@ -205,7 +205,7 @@ Suggested recording flow:
 - **Live deployment:** [https://nativara.up.railway.app/](https://nativara.up.railway.app/#top)
 - **Source repository:** [github.com/jangya/nativara](https://github.com/jangya/nativara)
 - **Testing path:** Live Railway deployment and public read-only MCP endpoint; local instructions above for a full rebuild.
-- **Required final addition:** select and commit a repository license before public judging.
+- **License:** [MIT](LICENSE)
 
 ## Project references
 
@@ -216,4 +216,4 @@ Suggested recording flow:
 
 ## License
 
-Add the project license before making the repository publicly judgeable. The bundled Open-Meteo fixture is documented separately in [`fixtures/open-meteo/README.md`](fixtures/open-meteo/README.md).
+Nativara is released under the [MIT License](LICENSE). The bundled Open-Meteo fixture is documented separately in [`fixtures/open-meteo/README.md`](fixtures/open-meteo/README.md).
