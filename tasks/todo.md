@@ -65,12 +65,13 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 
 ## Phase 4: Hardening and submission
 
-- [ ] Task 10: Deploy and verify the hosted end-to-end demo.
-  - Evidence: fixed the merged Railway debug-logging build regression and removed automatic dashboard polling; `pnpm --filter web test -- page.test.ts`, `pnpm build`, and `pnpm lint` passed on 2026-07-20. Redeployment and hosted verification remain pending.
+- [x] Task 10: Deploy and verify the hosted end-to-end demo.
+  - Evidence: fixed the merged Railway debug-logging build regression and removed automatic dashboard polling; `pnpm --filter web test -- page.test.ts`, `pnpm build`, and `pnpm lint` passed on 2026-07-20. On 2026-07-21, the Railway deployment returned HTTPS 200, the hosted dashboard reported one published MCP server with four enabled tools, `tools/list` and the MCP App widget resource discovery succeeded, and a real Open-Meteo `get_current_weather` call through the deployed MCP endpoint returned structured data. The public README now documents a no-rebuild judge path and connection steps.
   - Deployment contract: use `pnpm build` from the workspace root and `pnpm start` to run the web app; the build produces the widget bundle before building Next.js.
   - UI update: the authoring workspace now shares the landing-page inspection visual system and includes a weather-output example image; `pnpm build` and `pnpm lint` passed on 2026-07-21.
 - [ ] Task 11: Complete focused threat review and security regression tests.
 - [ ] Task 12: Finalize reproducible setup, architecture, verification, and demo docs.
+  - Progress: judge-facing README, local setup, live deployment path, demo outline, and Codex/GPT-5.6 collaboration narrative added on 2026-07-21. The public video URL, `/feedback` Codex Session ID, clean-checkout verification evidence, and final submission checklist remain required.
 
 ### Checkpoint D: Complete
 
