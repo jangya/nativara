@@ -186,11 +186,9 @@ Codex and GPT-5.6 helped translate that direction into small, verifiable increme
 
 The most important technical choice came from that iterative process: separate **proposal** from **publication**. A provider may suggest an interface, but deterministic validation reconstructs and checks every exposed binding before persistence. That lets Nativara demonstrate an AI-native workflow without pretending that an LLM can safely invent executable integrations. Codex also helped turn that constraint into a visible product story—the review step, disabled unsafe operations, immutable deployment, and visual MCP output are all part of the demo rather than hidden implementation details.
 
-**/feedback Codex Session ID:** _Add the session ID for the project thread in which the core functionality was built before submitting._
-
 ## Demo video
 
-**YouTube video:** _Add the public, under-three-minute video URL before submitting._
+**YouTube video:** [Watch the Nativara demo](https://youtu.be/dCjVRAxmaJ8)
 
 Suggested recording flow:
 
@@ -207,7 +205,7 @@ Suggested recording flow:
 - **Live deployment:** [https://nativara.up.railway.app/](https://nativara.up.railway.app/#top)
 - **Source repository:** [github.com/jangya/nativara](https://github.com/jangya/nativara)
 - **Testing path:** Live Railway deployment and public read-only MCP endpoint; local instructions above for a full rebuild.
-- **Required final additions:** public YouTube link and `/feedback` Codex Session ID.
+- **Required final addition:** select and commit a repository license before public judging.
 
 ## Project references
 

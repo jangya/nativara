@@ -81,8 +81,8 @@ This checklist mirrors `tasks/plan.md`. Do not begin the next phase until its ch
 - [x] Hosted runtime behavior is verified against real Open-Meteo responses.
   - Evidence: `pnpm test:e2e:hosted` passed against Railway on 2026-07-21.
 - [ ] Three-minute demo recording matches the deployed revision.
-  - External handoff: record and upload the public YouTube video, then add its URL to `README.md` and Devpost.
+  - Evidence: public YouTube demo published at https://youtu.be/dCjVRAxmaJ8 on 2026-07-21. Confirm the recording matches the current Railway deployment before final submission.
 - [x] README enables a new developer to run and test the project.
   - Evidence: README, `.env.example`, `docs/verification.md`, and `pnpm test:e2e:hosted` provide local and no-rebuild testing paths.
 - [ ] Devpost submission materials are ready before July 21, 2026 at 5:00 PM PT.
-  - External handoff: select the category, add the public YouTube URL, add the `/feedback` Codex Session ID, and select/commit a repository license.
+  - External handoff: select the category, add the public YouTube URL to Devpost, and select/commit a repository license.
